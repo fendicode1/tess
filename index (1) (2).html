@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preset Fenxdz</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b2559;--blue:#1769ff;--bg1:#dcebff;--bg2:#fff;--glass:rgba(225,238,255,.45);--edge:rgba(23,105,255,.3);--solid:#f4f8ff}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:500;color:var(--ink);min-height:100vh;background:#fff radial-gradient(#1769ff66 1.5px,transparent 2px) 0 0/18px 18px}
+.wrap{max-width:480px;margin:auto;padding:0 10px calc(120px + env(safe-area-inset-bottom))}
+.glass{background:var(--glass);border:1.5px solid var(--edge);border-radius:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px #1a4fb52e}
+header{position:sticky;top:0;z-index:5;padding-top:calc(8px + env(safe-area-inset-top))}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 10px}
+#logo{width:52px;height:52px;flex:none;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:var(--blue);color:#fff;font:15px "Lilita One",sans-serif}
+#logo img{width:100%;height:100%;object-fit:cover}
+h1{flex:1;min-width:0;font:400 clamp(18px,6vw,26px) "Lilita One",sans-serif;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.find{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:700}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--glass)}
+#q{margin-top:8px;background:var(--solid)}
+[hidden]{display:none!important}
+article{margin-top:16px}
+.media{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;font-size:24px;font-weight:700}
+.media img,.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.name{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px 6px;font-weight:700}
+.fav.on svg{fill:var(--blue);stroke:var(--blue)}
+.get{display:block;width:100%;padding:18px;text-align:center;font-weight:700}
+.primary{background:var(--blue);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700}
+.empty{text-align:center;padding:40px 16px}
+nav{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(460px,calc(100% - 20px));display:grid;grid-template-columns:repeat(3,1fr);padding:8px;gap:8px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px;border-radius:15px;font-size:12px;font-weight:700}
+nav button.on{background:var(--blue);color:#fff}
+#admin{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--solid);padding:calc(16px + env(safe-area-inset-top)) 14px 40px}
+#admin>div{max-width:480px;margin:auto;display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:13px;font-weight:700}
+.row.top{justify-content:space-between}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item{padding:10px 12px}.item span{flex:1;min-width:120px}
+#sheet{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:16px;background:#ffffff40;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#sheet>div{width:100%;max-width:430px;max-height:92dvh;overflow:auto;display:grid;gap:12px;padding:16px 16px 28px;background:#fffffff2;border:1.5px solid var(--edge);border-radius:36px;box-shadow:5px 7px 24px #0b255955}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:20px;overflow-wrap:anywhere}
+.head button{flex:none;font-size:34px;line-height:1;padding:0 6px}
+#sheet .media{aspect-ratio:4/3;width:100%}
+.act{width:82%;justify-self:center;padding:14px;border:2px solid var(--blue);border-radius:18px;font-weight:700;background:#e4eeff}
+.desc{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+textarea{min-height:100px}
+.card{display:grid;gap:10px;padding:14px;border:1.5px solid var(--edge);border-radius:18px;background:#fff;overflow-wrap:anywhere}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;position:sticky;top:0;z-index:2;background:var(--solid);padding:6px 0}
+.tabs button,.small{padding:9px 10px;border-radius:12px;background:#e4eeff;color:var(--blue);font-weight:700;font-size:13px}
+.tabs .on{background:var(--blue);color:#fff}
+#toast{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:110px;background:#0b2559;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;width:max-content;max-width:90%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bar glass">
+      <div id="logo"></div>
+      <h1 id="title"></h1>
+      <button class="find" id="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>cari preset</button>
+    </div>
+    <input id="q" type="search" placeholder="Ketik nama preset…" aria-label="Cari preset" hidden>
+  </header>
+  <main id="list"></main>
+</div>
+<nav class="glass">
+  <button id="nFav"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><span></span></button>
+  <button id="nOrder"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><span></span></button>
+  <button id="nJoin"><svg viewBox="0 0 24 24"><path d="m3 11 18-7-6 17-3-7z"/></svg><span></span></button>
+</nav>
+<section id="admin" hidden><div></div></section>
+<div id="sheet" role="dialog" aria-modal="true" hidden><div></div></div>
+<div id="toast" role="status" hidden></div>
+
+<!-- ===== SETTING AWAL: boleh diedit langsung di sini ===== -->
+<script id="data" type="application/json">
+{
+ "updated": 0,
+ "title": "PRESET FENXDZ",
+ "logo": "",
+ "labelFav": "Favorit",
+ "labelOrder": "Order Prem",
+ "descOrder": "Order Alight Motion Premium dan aplikasi premium lainnya. Tekan tombol di bawah untuk lanjut.",
+ "linkOrder": "https://wa.me/6281234567890",
+ "labelJoin": "Saluran",
+ "linkJoin": "https://whatsapp.com/channel/GANTI_LINK_KAMU",
+ "presets": [
+  {"id":"1","name":"Preset 1","media":"","link":""},
+  {"id":"2","name":"Preset 2","media":"","link":""}
+ ]
+}
+</script>
+<!-- Tempel kode dari Admin > Publikasikan di bawah ini (ganti null) -->
+<script id="saved">
+window.PRESET_SAVED = null;
+</script>
+<script>
+const SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const PIN = '1234'; // ganti PIN admin di sini
+const $ = s => document.querySelector(s);
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+const base = JSON.parse($('#data').textContent);
+let data = window.PRESET_SAVED || base;
+let favs = read('fx_favs') || [];
+let favOnly = false, loggedIn = false, editId = null;
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.hidden = true, 2500);
+}
+function fixUrl(u) {
+  u = u.trim();
+  if (!u || /^(https?:\/\/|data:|uploads\/)/i.test(u)) return u;
+  return /^[a-z]+:/i.test(u) ? '' : 'https://' + u;
+}
+function go(url) {
+  if (!/^https?:\/\//i.test(url)) return toast('Link belum diisi');
+  window.open(url, '_blank', 'noopener');
+}
+function mediaEl(src, pos) {
+  if (!src) return 'gambar/video';
+  const yt = src.match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);
+  if (yt) return el('iframe', { src: 'https://www.youtube.com/embed/' + yt[1], allowFullscreen: true, title: 'Video preset' });
+  const m = /^data:video|\.(mp4|webm|mov)(\?|$)/i.test(src)
+    ? el('video', { src, muted: true, autoplay: true, loop: true, playsInline: true })
+    : el('img', { src, alt: 'Pratinjau preset', loading: 'lazy' });
+  place(m, pos);
+  return m;
+}
+function place(m, pos) {
+  if (!pos || !m.style) return;
+  m.style.objectPosition = m.style.transformOrigin = pos.x + '% ' + pos.y + '%';
+  m.style.transform = 'scale(' + pos.z + ')';
+}
+const heart = () => $('#nFav svg').cloneNode(true);
+
+const DEF = {
+  titleOrder: 'Order aplikasi premium', imgOrder: '',
+  descOrder: base.descOrder || 'Order Alight Motion Premium dan aplikasi premium lainnya.',
+  titleJoin: 'Join saluran', imgJoin: '',
+  descJoin: 'Gabung saluran untuk info preset terbaru.'
+};
+const val = k => data[k] ?? DEF[k];
+const isLink = v => /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(v);
+const presetValue = v => isLink(v.trim()) ? fixUrl(v) : v.trim();
+function copy(text) {
+  if (!text) return toast('Preset belum diisi');
+  const old = () => {
+    const t = el('textarea', { value: text });
+    document.body.append(t); t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    toast(ok ? 'Berhasil disalin' : 'Gagal menyalin');
+  };
+  navigator.clipboard ? navigator.clipboard.writeText(text).then(() => toast('Berhasil disalin'), old) : old();
+}
+function sheet(title, media, placeholder, desc, actions, pos) {
+  const m = mediaEl(media, pos);
+  if (m.tagName === 'VIDEO') { m.onclick = () => m.muted = !m.muted; desc = ['Ketuk video untuk menyalakan suara.', ...desc]; }
+  $('#sheet>div').replaceChildren(
+    el('div', { className: 'head' }, el('h2', { textContent: title }),
+      el('button', { textContent: '×', ariaLabel: 'Tutup', onclick: closeSheet })),
+    el('div', { className: 'media glass' }, media ? m : placeholder),
+    ...desc.map(t => el('p', { className: 'desc', textContent: t })),
+    ...actions.map(([text, run]) => el('button', { className: 'act', textContent: text, onclick: run })));
+  $('#sheet').hidden = false;
+}
+function detail(p) {
+  const none = !p.link && !p.link2;
+  const opts = [['preset 5mb', p.note1, p.link], ['preset dibawah 5mb', p.note2, p.link2]].filter(o => none || o[2]);
+  sheet(p.name, p.media, 'gambar/video',
+    [p.desc || 'Belum ada deskripsi.', ...opts.map(o => o[1] || o[0])],
+    opts.flatMap(([name, , v = '']) => [
+      ...(/^https?:\/\//i.test(v) ? [['ambil ' + name, () => go(v)]] : []),
+      ['salin ' + name, () => copy(v)]]), p.pos);
+}
+const info = (kind, placeholder) => sheet(val('title' + kind), val('img' + kind), placeholder,
+  [val('desc' + kind)], [['klik di sini untuk masuk website', () => go(data['link' + kind])]]);
+
+function closeSheet() {
+  $('#sheet').hidden = true;
+  $('#sheet>div').replaceChildren();
+}
+
+function render() {
+  $('#title').textContent = document.title = data.title;
+  $('#logo').replaceChildren(data.logo ? el('img', { src: data.logo, alt: 'Logo' }) : 'LOGO');
+  $('#nFav span').textContent = data.labelFav;
+  $('#nOrder span').textContent = data.labelOrder;
+  $('#nJoin span').textContent = data.labelJoin;
+  $('#nFav').classList.toggle('on', favOnly);
+
+  const q = $('#q').value.trim().toLowerCase();
+  const shown = data.presets.filter(p => p.name.toLowerCase().includes(q) && (!favOnly || favs.includes(p.id)));
+  $('#list').replaceChildren(...shown.map(p => {
+    const on = favs.includes(p.id);
+    const fav = el('button', { className: 'fav' + (on ? ' on' : ''), ariaLabel: on ? 'Hapus dari favorit' : 'Simpan ke favorit' }, heart());
+    fav.onclick = () => {
+      favs = on ? favs.filter(i => i !== p.id) : [...favs, p.id];
+      write('fx_favs', favs); render();
+    };
+    return el('article', {},
+      el('div', { className: 'media glass', onclick: () => detail(p) }, mediaEl(p.media, p.pos)),
+      el('div', { className: 'name' }, el('span', { textContent: p.name }), fav),
+      el('button', { className: 'get glass', textContent: 'klik untuk mengambil preset', onclick: () => detail(p) }));
+  }));
+  if (!shown.length) $('#list').append(el('p', { className: 'empty', textContent:
+    q ? 'Preset tidak ditemukan. Coba kata lain.' : favOnly ? 'Belum ada favorit. Tekan ikon hati pada preset.' : 'Belum ada preset.' }));
+}
+
+/* ===== SIMPAN DI BROWSER ===== */
+let logged = false, tab = 'preset', form = false;
+const oldDraft = () => new Promise(done => {
+  const open = indexedDB.open('fx', 1);
+  open.onupgradeneeded = () => open.result.createObjectStore('s');
+  open.onerror = () => done(null);
+  open.onsuccess = () => {
+    const r = open.result.transaction('s').objectStore('s').get('draft');
+    r.onsuccess = () => done(r.result);
+    r.onerror = () => done(null);
+  };
+});
+function store(draft) {
+  return new Promise((done, fail) => {
+    const open = indexedDB.open('fx', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('s');
+    open.onerror = () => fail(open.error);
+    open.onsuccess = () => {
+      const t = open.result.transaction('s', 'readwrite');
+      draft ? t.objectStore('s').put(draft, 'draft') : t.objectStore('s').delete('draft');
+      t.oncomplete = done;
+      t.onerror = t.onabort = () => fail(t.error);
+    };
+  });
+}
+async function save(changes, message) {
+  data = { ...data, ...changes, updated: Date.now() };
+  render();
+  try { await store(data); toast(message); }
+  catch { toast('Browser gagal menyimpan. Langsung publikasikan sekarang.'); }
+  return true;
+}
+
+/* ===== ADMIN ===== */
+function field(text, value = '', type = 'text') {
+  const input = type === 'area' ? el('textarea', { value }) : el('input', { type, value });
+  return [el('label', {}, text, input), input];
+}
+function picker(accept, done) {
+  const file = el('input', { type: 'file', accept });
+  file.onchange = () => {
+    const f = file.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => { done(reader.result); toast('File siap. Jangan lupa tekan Simpan.'); };
+    reader.onerror = () => toast('File tidak bisa dibaca');
+    reader.readAsDataURL(f);
+  };
+  return el('label', {}, 'Pilih dari galeri', file);
+}
+const btn = (textContent, onclick, className = 'primary') => el('button', { textContent, onclick, className });
+const card = (title, ...kids) => el('div', { className: 'card' }, el('h3', { textContent: title }), ...kids);
+const close = () => { history.replaceState(null, '', location.pathname); $('#admin').hidden = true; form = false; editId = null; };
+
+function presetTab() {
+  if (!form) {
+    const move = (i, step) => {
+      const list = [...data.presets], j = i + step;
+      if (j < 0 || j >= list.length) return;
+      [list[i], list[j]] = [list[j], list[i]];
+      save({ presets: list }, 'Urutan disimpan').then(admin);
+    };
+    return [btn('+ Tambah preset', () => { form = true; editId = null; admin(); }),
+      ...data.presets.map((p, i) => card(p.name, el('div', { className: 'row' },
+        btn('Edit', () => { form = true; editId = p.id; admin(); }, 'small'),
+        btn('↑ Naik', () => move(i, -1), 'small'), btn('↓ Turun', () => move(i, 1), 'small'),
+        btn('Hapus', e => {
+          const b = e.currentTarget;
+          if (b.textContent === 'Hapus') return b.textContent = 'Yakin hapus?';
+          save({ presets: data.presets.filter(x => x.id !== p.id) }, 'Preset dihapus').then(admin);
+        }, 'small'))))];
+  }
+  const old = data.presets.find(p => p.id === editId) || {};
+  let src = old.media || '';
+  const pos = { x: 50, y: 50, z: 1, ...old.pos };
+  const [nl, name] = field('Nama preset', old.name);
+  const [dl, desc] = field('Deskripsi', old.desc, 'area');
+  const [ml, media] = field('Atau tempel link (YouTube, .jpg, .mp4)', src.startsWith('data:') ? '' : src);
+  const view = el('div', { className: 'media glass' });
+  const show = () => view.replaceChildren(mediaEl(src, pos));
+  media.oninput = () => { src = fixUrl(media.value); show(); };
+  const sliders = [['z', 'Perbesar', 1, 3], ['x', 'Geser kiri / kanan', 0, 100], ['y', 'Geser atas / bawah', 0, 100]]
+    .map(([k, text, min, max]) => {
+      const [l, i] = field(text, '', 'range');
+      Object.assign(i, { min, max, step: k === 'z' ? .05 : 1, value: pos[k] });
+      i.oninput = () => { pos[k] = Number(i.value); place(view.firstElementChild || {}, pos); };
+      return l;
+    });
+  const [l1, link] = field('Preset 5mb (link atau kode)', old.link, 'area');
+  const [n1l, note1] = field('Keterangan 5mb (boleh kosong)', old.note1);
+  const [l2, link2] = field('Preset dibawah 5mb (link atau kode)', old.link2, 'area');
+  const [n2l, note2] = field('Keterangan dibawah 5mb (boleh kosong)', old.note2);
+  const back = () => { form = false; editId = null; admin(); };
+  show();
+  return [btn('← Kembali ke daftar', back, 'small'),
+    card('1. Gambar / video', view, picker('image/*,video/*', v => { src = v; media.value = ''; show(); }), ml, ...sliders),
+    card('2. Nama dan deskripsi', nl, dl),
+    card('3. Isi preset', l1, n1l, l2, n2l),
+    btn('Simpan preset', async () => {
+      if (!name.value.trim() || !(link.value.trim() || link2.value.trim())) return toast('Isi nama dan minimal satu preset');
+      const p = { id: editId || String(Date.now()), name: name.value.trim(), desc: desc.value.trim(), media: src, pos,
+        link: presetValue(link.value), link2: presetValue(link2.value), note1: note1.value.trim(), note2: note2.value.trim() };
+      const presets = editId ? data.presets.map(x => x.id === editId ? p : x) : [p, ...data.presets];
+      if (await save({ presets }, 'Preset tersimpan dan sudah online')) back();
+    })];
+}
+
+function settingsTab(title, rows) {
+  const inputs = [];
+  const nodes = rows.flatMap(([key, text, type]) => {
+    const [l, i] = field(text, val(key) ?? '', type === 'area' ? 'area' : 'text');
+    inputs.push([key, i]);
+    return type === 'file' ? [l, picker('image/*', v => i.value = v)] : [l];
+  });
+  return [card(title, ...nodes), btn('Simpan', () => save(Object.fromEntries(
+    inputs.map(([k, i]) => [k, /^(link|logo|img)/.test(k) ? fixUrl(i.value) : i.value.trim()])), 'Tersimpan dan sudah online'))];
+}
+const popupRows = k => [['label' + k, 'Nama tombol di bar bawah'], ['title' + k, 'Judul tab'],
+  ['img' + k, 'Link gambar', 'file'], ['desc' + k, 'Deskripsi', 'area'], ['link' + k, 'Link website tujuan']];
+function publishTab() {
+  const io = el('textarea', { placeholder: 'Kode data website', ariaLabel: 'Kode data website' });
+  const code = () => JSON.stringify(data).replace(/</g, '\\u003c');
+  return [card('Publikasikan ke semua pengunjung',
+    el('p', { textContent: 'Perubahan di admin hanya tersimpan di browser ini. Klik Buat kode, lalu Salin. Di index.html ganti window.PRESET_SAVED = null; menjadi window.PRESET_SAVED = (kode); lalu upload ulang.' }),
+    io, el('div', { className: 'row' },
+      btn('Buat kode', () => io.value = code(), 'small'),
+      btn('Salin', () => io.value ? copy(io.value) : toast('Klik Buat kode dulu'), 'small'),
+      btn('Impor dari kotak', async () => {
+        let next;
+        try { next = JSON.parse(io.value); } catch {}
+        if (!Array.isArray(next?.presets)) return toast('Kode tidak valid');
+        await save(next, 'Data diimpor');
+      }, 'small')),
+    el('p', { textContent: 'Kalau kodenya terlalu panjang untuk disalin (ada video), download saja file yang sudah terisi.' }),
+    btn('Download index.html', () => {
+      const html = SOURCE.replace(/(<script id="saved">)[\s\S]*?(<\/script>)/, (m, a, b) => a + '\nwindow.PRESET_SAVED = ' + code() + ';\n' + b);
+      el('a', { href: URL.createObjectURL(new Blob([html], { type: 'text/html' })), download: 'index.html' }).click();
+    })),
+    el('div', { className: 'row' },
+      btn('Hapus perubahan di browser ini', async e => {
+        const b = e.currentTarget;
+        if (!b.dataset.sure) { b.dataset.sure = 1; return b.textContent = 'Yakin hapus?'; }
+        await store(null); location.reload();
+      }, 'small'),
+      btn('Keluar', () => { logged = false; close(); }, 'small'))];
+}
+const TABS = {
+
+  preset: ['Preset', presetTab],
+  order: ['Order', () => settingsTab('Tombol tengah: Order', popupRows('Order'))],
+  join: ['Saluran', () => settingsTab('Tombol kanan: Saluran', popupRows('Join'))],
+  look: ['Tampilan', () => settingsTab('Judul, logo, tombol kiri', [['title', 'Judul website'], ['logo', 'Link logo', 'file'], ['labelFav', 'Nama tombol favorit']])],
+  publish: ['Publik', publishTab]
+};
+
+function admin() {
+  const box = $('#admin>div');
+  $('#admin').hidden = false;
+  if (!logged) {
+    const [label, pin] = field('PIN admin', '', 'password');
+    const login = () => pin.value === PIN ? (logged = true, admin()) : toast('PIN salah');
+    pin.onkeydown = e => e.key === 'Enter' && login();
+    return box.replaceChildren(el('h2', { textContent: 'Masuk admin' }), label, btn('Masuk', login), btn('Kembali', close, 'small'));
+  }
+  box.replaceChildren(
+    el('div', { className: 'row top' }, el('h2', { textContent: 'Admin' }), btn('Tutup', close, 'small')),
+    el('div', { className: 'tabs' }, ...Object.entries(TABS).map(([k, [text]]) =>
+      btn(text, () => { tab = k; form = false; editId = null; admin(); }, k === tab ? 'on' : ''))),
+    ...TABS[tab][1]());
+  $('#admin').scrollTop = 0;
+}
+
+$('#find').onclick = () => {
+  const q = $('#q');
+  q.hidden = !q.hidden;
+  if (q.hidden) q.value = ''; else q.focus();
+  render();
+};
+$('#q').oninput = render;
+$('#nFav').onclick = () => { favOnly = !favOnly; render(); scrollTo(0, 0); };
+$('#nOrder').onclick = () => info('Order', 'gambar website order amprem');
+$('#sheet').onclick = e => e.target.id === 'sheet' && closeSheet();
+addEventListener('keydown', e => e.key === 'Escape' && closeSheet());
+$('#nJoin').onclick = () => info('Join', 'gambar saluran');
+
+let taps = 0;
+$('#logo').onclick = () => {
+  clearTimeout(toast.tap);
+  toast.tap = setTimeout(() => taps = 0, 1500);
+  if (++taps === 5) { taps = 0; admin(); }
+};
+addEventListener('hashchange', () => location.hash === '#admin' && admin());
+render();
+oldDraft().then(d => {
+  if (d && d.updated > (data.updated || 0)) { data = d; render(); }
+}).catch(() => {}).finally(() => location.hash === '#admin' && admin());
+</script>
+</body>
+</html>
